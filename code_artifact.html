@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Презентация: Цифровой архив музея им. Н. П. Ламановой</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0A0A0A;
+      --bg-light: #F4F3EF;
+      --ink-light: #F4F3EF;
+      --ink-dark: #0E0E0E;
+      --muted-dark: #7B7B78;
+      --muted-light: #62625E;
+      --teal: #2A7C6F;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: #050505;
+      color: var(--ink-light);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .display-cond {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .editorial-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* 16:9 Slide Stage */
+    .slide-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide-dark {
+      background-color: var(--bg-dark);
+      color: var(--ink-light);
+    }
+
+    .slide-light {
+      background-color: var(--bg-light);
+      color: var(--ink-dark);
+    }
+
+    /* Tailoring dashed border (from cover reference) */
+    .tailor-inset {
+      position: absolute;
+      inset: 14px;
+      border: 1px dashed rgba(244, 243, 239, 0.28);
+      pointer-events: none;
+    }
+
+    /* Woven textile texture fill for giant numbers & brush-stroke lines (no AI blobs) */
+    .fabric-stroke {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+      padding: 0 0.08em;
+    }
+
+    .fabric-stroke::before {
+      content: "";
+      position: absolute;
+      left: -0.04em;
+      right: -0.04em;
+      top: 18%;
+      bottom: 8%;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(42, 124, 111, 0.25) 0%, rgba(42, 124, 111, 0.85) 18%, rgba(26, 77, 69, 0.9) 54%, rgba(42, 124, 111, 0.65) 88%, rgba(42, 124, 111, 0.15) 100%),
+        repeating-linear-gradient(0deg, rgba(244, 243, 239, 0.16) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(10, 10, 10, 0.22) 0 2px, transparent 2px 7px);
+      transform: rotate(-0.5deg);
+    }
+
+    .fabric-stroke-warm::before {
+      background:
+        linear-gradient(90deg, rgba(164, 128, 116, 0.3) 0%, rgba(164, 128, 116, 0.78) 22%, rgba(42, 124, 111, 0.72) 68%, rgba(164, 128, 116, 0.2) 100%),
+        repeating-linear-gradient(0deg, rgba(244, 243, 239, 0.16) 0 1px, transparent 1px 4px);
+    }
+
+    .fabric-num {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      line-height: 0.88;
+      background-image:
+        linear-gradient(125deg, #D9CBB8 0%, #8E766B 34%, #2A7C6F 68%, #C8B59E 100%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.25) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 4px);
+      background-blend-mode: overlay, normal;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Silhouette mask with historical textile strata (Slide 1 reference) */
+    .lamanova-silhouette-strata {
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(180deg,
+          #B5935B 0% 18%,
+          #7A6E67 18% 36%,
+          #D7CFC2 36% 54%,
+          #99665C 54% 72%,
+          #2A7C6F 72% 88%,
+          #1E3D37 88% 100%
+        );
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lamanova-silhouette-strata::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.14) 0 1px, transparent 1px 4px),
+        radial-gradient(circle at 30% 40%, rgba(255,255,255,0.18), transparent 55%);
+    }
+
+    /* Browser / Screen mockup shell for slides 7-10 */
+    .mockup-screen {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP PRESENTATION TOOLBAR -->
+  <header class="sticky top-0 z-50 bg-[#0A0A0A]/95 backdrop-blur border-b border-white/10">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-4">
+        <span class="uppercase tracking-[0.18em] text-[#2A7C6F] font-semibold">Питчинг · 12 слайдов</span>
+        <span class="text-white/40 hidden sm:inline">|</span>
+        <span id="slideCounterLabel" class="text-white/75">Слайд 01 / 12 — Обложка</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+        <label class="cursor-pointer text-white/70 hover:text-[#2A7C6F] transition uppercase tracking-[0.12em] text-[11px]" title="При желании загрузите свои PNG/JPG скриншоты макетов 01, 02, 03">
+          <span>Загрузить скриншоты макетов</span>
+          <input type="file" accept="image/*" multiple class="hidden" onchange="handleMockupUpload(event)" />
+        </label>
+
+        <button onclick="toggleVoicePanel()" id="btnVoice" class="cursor-pointer uppercase tracking-[0.12em] text-[11px] text-[#2A7C6F] font-semibold">
+          Текст голоса: ВКЛ
+        </button>
+
+        <button onclick="toggleOverview()" id="btnOverview" class="cursor-pointer uppercase tracking-[0.12em] text-[11px] text-white/75 hover:text-white">
+          Все слайды (сетка)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN DECK CONTAINER -->
+  <main class="max-w-[1360px] mx-auto px-4 sm:px-8 py-6">
+    <div id="deckViewport"></div>
+
+    <!-- SPEAKER NOTES / VOICEOVER SCRIPT -->
+    <section id="voiceoverBox" class="mt-5 p-5 sm:p-6 bg-[#111111] border border-white/10 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+      <div>
+        <div class="text-[11px] uppercase tracking-[0.18em] text-[#2A7C6F] font-semibold mb-1.5">
+          Сценарий озвучки · Слайд <span id="voiceSlideNum">01</span>
+        </div>
+        <p id="voiceoverText" class="text-sm sm:text-base text-[#E7E5DF] leading-relaxed max-w-4xl"></p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+        <button onclick="prevSlide()" class="px-4 py-2.5 bg-white/5 hover:bg-white/15 text-white text-xs uppercase tracking-[0.14em] cursor-pointer transition">
+          ← Назад
+        </button>
+        <button onclick="nextSlide()" class="px-5 py-2.5 bg-[#2A7C6F] hover:opacity-90 text-white text-xs uppercase tracking-[0.14em] font-semibold cursor-pointer transition">
+          Далее →
+        </button>
+      </div>
+    </section>
+
+    <!-- SLIDE STRIP NAVIGATION -->
+    <nav id="slideDots" class="mt-4 grid grid-cols-6 sm:grid-cols-12 gap-1.5"></nav>
+  </main>
+
+  <script>
+    const deckState = {
+      current: 0,
+      showVoice: true,
+      overview: false,
+      uploadedMockups: {
+        c1: null,
+        c2: null,
+        c3: null
+      }
+    };
+
+    function handleMockupUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const name = file.name.toLowerCase();
+          if (name.includes('1') || name.includes('bee0e0')) deckState.uploadedMockups.c1 = e.target.result;
+          else if (name.includes('2') || name.includes('bee103')) deckState.uploadedMockups.c2 = e.target.result;
+          else if (name.includes('3') || name.includes('bee122')) deckState.uploadedMockups.c3 = e.target.result;
+          else {
+            if (!deckState.uploadedMockups.c1) deckState.uploadedMockups.c1 = e.target.result;
+            else if (!deckState.uploadedMockups.c2) deckState.uploadedMockups.c2 = e.target.result;
+            else deckState.uploadedMockups.c3 = e.target.result;
+          }
+          renderDeck();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderSlideHeader(tag, theme = 'dark') {
+      const muted = theme === 'dark' ? 'text-[#7B7B78]' : 'text-[#62625E]';
+      return `
+        <div class="flex items-center justify-between text-[10px] sm:text-[11px] uppercase tracking-[0.2em] ${muted} shrink-0">
+          <span>МУЗЕЙ ИМ. Н. П. ЛАМАНОВОЙ</span>
+          <span class="font-semibold ${theme === 'dark' ? 'text-[#F4F3EF]/85' : 'text-[#0E0E0E]'}">${tag}</span>
+          <span>© 2026</span>
+        </div>
+      `;
+    }
+
+    /* High-craft previews of the 3 user concepts (used on Slides 7, 8, 9, 10; replaced automatically if user uploads PNGs) */
+    function renderConceptPreview(conceptNum, compact = false) {
+      if (conceptNum === 1 && deckState.uploadedMockups.c1) {
+        return `<img src="${deckState.uploadedMockups.c1}" alt="Концепция 01" class="w-full h-full object-cover object-top" />`;
+      }
+      if (conceptNum === 2 && deckState.uploadedMockups.c2) {
+        return `<img src="${deckState.uploadedMockups.c2}" alt="Концепция 02" class="w-full h-full object-cover object-top" />`;
+      }
+      if (conceptNum === 3 && deckState.uploadedMockups.c3) {
+        return `<img src="${deckState.uploadedMockups.c3}" alt="Концепция 03" class="w-full h-full object-cover object-top" />`;
+      }
+
+      if (conceptNum === 1) {
+        // Concept 01: Dark restrained Couture Hall (Studio Museum rhythm)
+        return `
+          <div class="mockup-screen bg-[#080808] text-[#F4F3EF] p-4 sm:p-5 justify-between border border-white/10">
+            <div class="flex items-center justify-between text-[8px] sm:text-[9px] uppercase tracking-[0.16em]">
+              <span class="text-white/50">Нижний Новгород</span>
+              <span class="display-cond text-xs sm:text-sm text-center leading-none">МУЗЕЙ МОДЫ И ПОРТНОВСКОГО ИСКУССТВА ИМ. Н. П. ЛАМАНОВОЙ</span>
+              <span class="px-2 py-0.5 border border-white/30 rounded-full text-[8px]">Билеты</span>
+            </div>
+
+            <div class="my-auto py-2">
+              <div class="w-full ${compact ? 'h-24' : 'h-40 sm:h-48'} bg-gradient-to-b from-[#2B2623] via-[#1C1B1A] to-[#111] relative overflow-hidden flex items-end p-3">
+                <div class="w-16 sm:w-24 h-[88%] mx-auto bg-gradient-to-b from-[#9EB0AA] via-[#7A8C86] to-[#3B4542] rounded-t-full opacity-90 shadow-2xl"></div>
+                <span class="absolute top-2 left-2 text-[8px] uppercase tracking-[0.14em] text-white/60">Постоянная экспозиция</span>
+              </div>
+              <div class="mt-2">
+                <div class="text-sm sm:text-lg font-medium leading-tight">Платья начала XX века</div>
+                <div class="text-xs sm:text-sm text-white/45 leading-tight">Постоянная экспозиция</div>
+              </div>
+
+              ${compact ? '' : `
+                <div class="grid grid-cols-2 gap-3 mt-3">
+                  <div>
+                    <div class="h-20 bg-gradient-to-br from-[#2C2C2C] to-[#141414] flex items-center justify-center">
+                      <div class="w-12 h-12 rounded-full border border-dashed border-white/30"></div>
+                    </div>
+                    <div class="text-[11px] mt-1 font-medium">Кружево и бисер</div>
+                    <div class="text-[9px] text-white/45">Фонд музея</div>
+                  </div>
+                  <div>
+                    <div class="h-20 bg-gradient-to-br from-[#524638] to-[#231E18] flex items-center justify-center">
+                      <div class="w-12 h-12 border border-[#D8C19A]/40"></div>
+                    </div>
+                    <div class="text-[11px] mt-1 font-medium">Вышивка и пайетки</div>
+                    <div class="text-[9px] text-white/45">Фонд музея</div>
+                  </div>
+                </div>
+              `}
+            </div>
+
+            <div class="flex items-center justify-between text-[8px] uppercase tracking-[0.14em] text-white/50 pt-1 border-t border-white/10">
+              <span>События · Коллекция · Визит</span>
+              <span class="text-[#2A7C6F]">01</span>
+            </div>
+          </div>
+        `;
+      }
+
+      if (conceptNum === 2) {
+        // Concept 02: Avant-garde & Tailor Pattern Cutouts (#2A7C6F polygons)
+        return `
+          <div class="mockup-screen bg-[#0B0B0B] text-[#F4F3EF] p-4 sm:p-5 justify-between border border-white/10">
+            <div class="flex items-center justify-between text-[8px] uppercase tracking-[0.16em] text-white/65">
+              <span>Архив · События · Визит</span>
+              <span>Нижний Новгород</span>
+            </div>
+
+            <div class="my-auto py-1">
+              <div class="display-cond text-2xl sm:text-4xl leading-[0.88] tracking-tight">
+                ИЗ ЗАКРЫТЫХ ФОНДОВ
+              </div>
+              <div class="flex justify-between text-[8px] text-white/50 mt-1">
+                <span>Вся коллекция фондов онлайн →</span>
+                <span>Сегодня 11:00–19:00</span>
+              </div>
+
+              <!-- Teal tailor-pattern shards behind garments -->
+              <div class="relative mt-2 ${compact ? 'h-28' : 'h-44 sm:h-52'} flex items-end justify-around px-2">
+                <div class="absolute inset-x-1 inset-y-2 bg-[#2A7C6F]" style="clip-path: polygon(4% 14%, 26% 2%, 48% 16%, 72% 4%, 96% 18%, 90% 88%, 68% 96%, 46% 84%, 22% 95%, 6% 82%);"></div>
+                <div class="relative z-10 w-1/4 h-[86%] flex flex-col items-center justify-end">
+                  <div class="w-10 sm:w-14 h-[82%] bg-gradient-to-b from-[#E5B83B] to-[#9E781A] rounded-t-xl shadow-lg"></div>
+                  <span class="text-[7px] text-white/90 mt-1 text-center leading-tight">Вечернее, 1900</span>
+                </div>
+                <div class="relative z-10 w-1/4 h-[86%] flex flex-col items-center justify-end">
+                  <div class="w-10 sm:w-14 h-[82%] bg-gradient-to-b from-[#D4D2CC] to-[#7C7B76] rounded-t-lg shadow-lg"></div>
+                  <span class="text-[7px] text-white/90 mt-1 text-center leading-tight">Полотенце, 1923</span>
+                </div>
+                <div class="relative z-10 w-1/4 h-[86%] flex flex-col items-center justify-end">
+                  <div class="w-10 sm:w-14 h-[82%] bg-gradient-to-b from-[#DFC8A8] to-[#8C775B] rounded-t-xl shadow-lg"></div>
+                  <span class="text-[7px] text-white/90 mt-1 text-center leading-tight">Визитное, 1896</span>
+                </div>
+              </div>
+
+              ${compact ? '' : `
+                <div class="mt-3 flex items-center justify-between gap-3">
+                  <div>
+                    <div class="display-cond text-lg leading-none">СОБЫТИЯ</div>
+                    <div class="text-[9px] text-white/60 mt-1">21 ноября · Обзор с хранителем</div>
+                  </div>
+                  <span class="px-3 py-1 bg-[#2A7C6F] text-white text-[8px] uppercase tracking-[0.14em]">Все события</span>
+                </div>
+              `}
+            </div>
+
+            <div class="flex items-center justify-between text-[8px] uppercase tracking-[0.14em] text-white/50 pt-1 border-t border-white/10">
+              <span>Конструктивизм и крой 1920-х</span>
+              <span class="text-[#2A7C6F]">02</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Concept 03: Light Gallery, Sculptural Dress over Serif & Decade Blocks
+      return `
+        <div class="mockup-screen bg-[#FAF9F5] text-[#111211] p-4 sm:p-5 justify-between border border-black/10">
+          <div class="flex items-center justify-between text-[8px] uppercase tracking-[0.14em] text-black/65">
+            <span>Музей моды им. Н. П. Ламановой</span>
+            <span>Меню ≡</span>
+          </div>
+
+          <div class="my-auto py-1 text-center relative">
+            <div class="w-12 sm:w-16 h-20 sm:h-24 mx-auto -mb-8 bg-gradient-to-b from-[#E3C6C2] via-[#CFA9A4] to-[#B68B85] rounded-t-full opacity-95 shadow"></div>
+            <div class="editorial-serif text-xl sm:text-3xl leading-[0.95] relative z-10">
+              Платья, которые<br>стоит увидеть вживую
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 mt-3 text-left">
+              <div>
+                <div class="text-sm sm:text-base font-medium text-[#2A7C6F]">Вт–Сб</div>
+                <div class="text-[8px] text-black/55">Открыто</div>
+              </div>
+              <div>
+                <div class="text-sm sm:text-base font-medium text-[#2A7C6F]">11:00–19:00</div>
+                <div class="text-[8px] text-black/55">Часы работы</div>
+              </div>
+              <div>
+                <div class="text-sm sm:text-base font-medium text-[#2A7C6F]">3 раза</div>
+                <div class="text-[8px] text-black/55">Экскурсий в день</div>
+              </div>
+            </div>
+
+            ${compact ? '' : `
+              <div class="mt-3 space-y-1.5 text-left">
+                <div class="px-3 py-2 rounded-lg bg-[#2A7C6F] text-white flex items-center justify-between">
+                  <span class="editorial-serif text-sm">Платья 1890-х</span>
+                  <span class="text-[8px] uppercase tracking-[0.12em] opacity-80">Визитные · Вышивка</span>
+                </div>
+                <div class="px-3 py-2 rounded-lg bg-[#171615] text-white flex items-center justify-between">
+                  <span class="editorial-serif text-sm">Платья 1900-х</span>
+                  <span class="text-[8px] uppercase tracking-[0.12em] opacity-70">Вечерние · Шёлк · Бисер</span>
+                </div>
+                <div class="px-3 py-2 rounded-lg bg-[#DDD7CC] text-[#141413] flex items-center justify-between">
+                  <span class="editorial-serif text-sm">Платья 1920-х</span>
+                  <span class="text-[8px] uppercase tracking-[0.12em] opacity-70">Лён · Конструкция</span>
+                </div>
+              </div>
+            `}
+          </div>
+
+          <div class="flex items-center justify-between text-[8px] uppercase tracking-[0.14em] text-black/50 pt-1 border-t border-black/10">
+            <span>Светлая галерея и хронология</span>
+            <span class="text-[#2A7C6F] font-semibold">03</span>
+          </div>
+        </div>
+      `;
+    }
+
+    const SLIDES = [
+      /* SLIDE 1: COVER (matching reference frame 1 & 2) */
+      {
+        num: '01',
+        shortTitle: 'Обложка',
+        voice: '«За время работы я изучила музейные сайты и цифровые коллекции, провела исследование аудитории и на основе полученных результатов разработала три варианта визуального решения архива. Хочу показать основные выводы и сами концепции».',
+        render: () => `
+          <div class="slide-frame slide-dark p-7 sm:p-11">
+            <div class="tailor-inset"></div>
+            ${renderSlideHeader('ДИПЛОМНЫЙ ПРОЕКТ · ИССЛЕДОВАНИЕ И КОНЦЕПЦИИ', 'dark')}
+
+            <div class="grid grid-cols-12 gap-6 items-center my-auto relative z-10 px-2 sm:px-4">
+              <div class="col-span-12 sm:col-span-7">
+                <div class="text-[11px] uppercase tracking-[0.22em] text-[#2A7C6F] font-semibold mb-3">
+                  Декабрь 2026 · Нижний Новгород
+                </div>
+                <h1 class="display-cond text-3xl sm:text-5xl lg:text-[54px] leading-[0.95]">
+                  ЦИФРОВОЙ АРХИВ<br>
+                  <span class="fabric-stroke">МУЗЕЯ МОДЫ И ПОРТНОВСКОГО</span><br>
+                  ИСКУССТВА ИМ. Н. П. ЛАМАНОВОЙ
+                </h1>
+                <p class="mt-5 text-sm sm:text-lg text-[#B8B6B0] max-w-xl">
+                  Результаты исследования и дизайн-концепции
+                </p>
+              </div>
+
+              <!-- Central sculptural textile silhouette (from reference slide 1) -->
+              <div class="hidden sm:flex col-span-5 justify-center items-center h-[280px] lg:h-[340px]">
+                <div class="w-52 lg:w-64 h-full lamanova-silhouette-strata shadow-2xl" style="clip-path: polygon(44% 3%, 56% 3%, 63% 11%, 62% 22%, 57% 29%, 61% 37%, 67% 47%, 75% 63%, 82% 84%, 85% 97%, 15% 97%, 20% 82%, 27% 62%, 34% 46%, 39% 36%, 43% 28%, 38% 21%, 38% 11%);"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-[#7B7B78] relative z-10 px-2 sm:px-4">
+              <span>От исследования аудитории — к визуальной системе</span>
+              <span>Декабрь 2026</span>
+            </div>
+          </div>
+        `
+      },
+
+      /* SLIDE 2: WHAT WAS DONE */
+      {
+        num: '02',
+        shortTitle: 'Что было сделано',
+        voice: '«Работа началась с изучения аналогов: я посмотрела, как устроены коллекции других музеев, какие способы навигации и подачи предметов они используют. Затем провела опрос и интервью, чтобы проверить эти идеи на реальном пользовательском опыте. На основе исследования сформировала требования и разработала три визуальных направления».',
+        render: () => `
+          <div class="slide-frame slide-dark p-7 sm:p-11">
+            ${renderSlideHeader('ЭТАПЫ РАБОТЫ', 'dark')}
+
+            <div class="grid grid-cols-12 gap-8 items-center my-auto">
+              <div class="col-span-12 sm:col-span-5">
+                <div class="text-xs uppercase tracking-[0.18em] text-[#2A7C6F] font-semibold mb-2">Что было сделано</div>
+                <h2 class="display-cond text-3xl sm:text-5xl leading-[0.95]">
+                  ОТ ИССЛЕДОВАНИЯ<br>
+                  <span class="fabric-stroke">К ДИЗАЙН-</span><br>
+                  КОНЦЕПЦИЯМ
+                </h2>
+              </div>
+
+              <div class="col-span-12 sm:col-span-7 space-y-3 sm:space-y-4">
+                ${[
+                  ['01', 'Анализ 9 музейных сайтов и цифровых коллекций.'],
+                  ['02', 'Опрос об опыте знакомства с музеями — 15 анкет.'],
+                  ['03', '3 глубинных интервью с посетительницами.'],
+                  ['04', 'Проверка 8 продуктовых и визуальных гипотез.'],
+                  ['05', 'Формирование требований к будущему архиву.'],
+                  ['06', 'Разработка 3 дизайн-концепций.']
+                ].map(([idx, text]) => `
+                  <div class="flex items-baseline gap-4 pb-2.5 border-b border-white/10">
+                    <span class="display-cond text-lg sm:text-xl text-[#2A7C6F]">${idx}</span>
+                    <span class="text-sm sm:text-base text-[#EAE8E2]">${text}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="text-[10px] uppercase tracking-[0.2em] text-[#7B7B78]">
+              База для проектирования цифровой платформы
+            </div>
+          </div>
+        `
+      },
+
+      /* SLIDE 3: KEY RESEARCH NUMBERS (Split B&W with giant textured percentages, like reference Slide 5) */
+      {
+        num: '03',
+        shortTitle: 'Цифры исследования',
+        voice: '«Выделила четыре результата, которые сильнее всего повлияли на проектирование. Людям интересен не просто предмет с датой и названием — им хочется представить его в жизни. Также важны понятная структура сайта и удобный доступ к информации о событиях. В визуальном вопросе лидировал Studio Museum in Harlem — это стало одним из ориентиров для разработки концепций».',
+        render: () => `
+          <div class="slide-frame slide-light p-7 sm:p-11">
+            ${renderSlideHeader('КЛЮЧЕВЫЕ РЕЗУЛЬТАТЫ ИССЛЕДОВАНИЯ', 'light')}
+
+            <div class="grid grid-cols-12 gap-6 items-stretch my-auto py-2">
+              <div class="col-span-12 sm:col-span-4 flex flex-col justify-between pr-2">
+                <div>
+                  <h2 class="display-cond text-3xl sm:text-4xl leading-[0.96] text-[#0E0E0E]">
+                    ЧТО ОКАЗАЛОСЬ<br>ВАЖНЫМ ДЛЯ<br>АУДИТОРИИ?
+                  </h2>
+                  <p class="text-xs sm:text-sm text-[#62625E] mt-3 leading-relaxed">
+                    Четыре ключевых вывода опроса и визуального тестирования, определивших структуру и подачу архива.
+                  </p>
+                </div>
+                <div class="text-[11px] uppercase tracking-[0.16em] text-[#2A7C6F] font-semibold mt-4">
+                  Ориентир: Studio Museum in Harlem
+                </div>
+              </div>
+
+              <!-- Dark contrast block with giant textile numbers (direct match to reference 70% slide) -->
+              <div class="col-span-12 sm:col-span-8 bg-[#0A0A0A] text-[#F4F3EF] p-5 sm:p-7 grid grid-cols-2 gap-5 sm:gap-6 items-center">
+                <div>
+                  <div class="fabric-num text-5xl sm:text-6xl lg:text-7xl">62%</div>
+                  <p class="text-xs sm:text-sm text-[#D6D4CE] mt-2 leading-snug">
+                    не хватает понимания, как предмет выглядел в жизни
+                  </p>
+                </div>
+                <div>
+                  <div class="fabric-num text-5xl sm:text-6xl lg:text-7xl">67%</div>
+                  <p class="text-xs sm:text-sm text-[#D6D4CE] mt-2 leading-snug">
+                    узнают о музейных событиях через соцсети
+                  </p>
+                </div>
+                <div>
+                  <div class="fabric-num text-5xl sm:text-6xl lg:text-7xl">54%</div>
+                  <p class="text-xs sm:text-sm text-[#D6D4CE] mt-2 leading-snug">
+                    сталкиваются со сложностью поиска нужной информации на сайтах музеев
+                  </p>
+                </div>
+                <div>
+                  <div class="fabric-num text-5xl sm:text-6xl lg:text-7xl">40%</div>
+                  <p class="text-xs sm:text-sm text-[#D6D4CE] mt-2 leading-snug">
+                    выбрали Studio Museum in Harlem как наиболее близкий визуальный стиль
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-[10px] uppercase tracking-[0.2em] text-[#62625E]">
+              Данные опроса · 15 анкет + визуальный тест референсов
+            </div>
+          </div>
+        `
+      },
+
+      /* SLIDE 4: INTERVIEWS */
+      {
+        num: '04',
+        shortTitle: 'Интервью',
+        voice: '«Интервью помогли глубже понять результаты опроса. Например, одной из собеседниц не хватало подробных фотографий предметов без бликов, другая рассказывала о сложностях с поиском информации на музейных сайтах. Это повлияло на то, как я предлагаю показывать предметы и организовать информацию».',
+        render: () => `
+          <div class="slide-frame slide-dark p-7 sm:p-11">
+            ${renderSlideHeader('ЧТО ПОКАЗАЛИ ИНТЕРВЬЮ', 'dark')}
+
+            <div class="my-auto">
+              <h2 class="display-cond text-3xl sm:text-5xl leading-[0.95] mb-7">
+                ЗА ЦИФРАМИ — <span class="fabric-stroke">РЕАЛЬНЫЕ</span><br>
+                ПОЛЬЗОВАТЕЛЬСКИЕ ИСТОРИИ
+              </h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7">
+                ${[
+                  ['01 / КОНТЕКСТ ВЛАДЕЛЬЦА', 'Интересно узнать, кому принадлежала вещь и как она выглядела на человеке.'],
+                  ['02 / МАКРО И КРОЙ', 'Хочется рассматривать детали, материалы и особенности исполнения.'],
+                  ['03 / НАВИГАЦИЯ К ВИЗИТУ', 'Не всегда удаётся найти расписание, контакты и информацию о выставках.'],
+                  ['04 / ЧИСТАЯ СЪЁМКА БЕЗ БЛИКОВ', 'Подробные фотографии помогают познакомиться с экспозицией дистанционно.']
+                ].map(([tag, text]) => `
+                  <div class="p-5 bg-[#121212] border-l-2 border-[#2A7C6F]">
+                    <div class="text-[10px] uppercase tracking-[0.18em] text-[#2A7C6F] font-semibold mb-2">${tag}</div>
+                    <p class="text-sm sm:text-base text-[#F4F3EF] leading-snug">${text}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="text-[10px] uppercase tracking-[0.2em] text-[#7B7B78]">
+              3 глубинных интервью · Влияние на карточку экспоната и навигацию
+            </div>
+          </div>
+        `
+      },
+
+      /* SLIDE 5: TARGET AUDIENCE (Alternating White / Black / White bands like reference Slide 8) */
+      {
+        num: '05',
+        shortTitle: 'Аудитории',
+        voice: '«По результатам исследования я выделила несколько сегментов. Для первой версии предлагаю ориентироваться прежде всего на неспециалиста и приезжего посетителя. При этом важно не забывать о профессиональной аудитории, для которой в дальнейшем можно развивать более подробный каталог с поиском и дополнительной информацией».',
+        render: () => `
+          <div class="slide-frame slide-dark overflow-hidden">
+            <div class="px-7 sm:px-11 pt-5 pb-3 shrink-0">
+              ${renderSlideHeader('НА КОГО ОРИЕНТИРУЕМСЯ · ОСНОВНЫЕ АУДИТОРИИ ПЕРВОЙ ВЕРСИИ', 'dark')}
+            </div>
+
+            <div class="flex-1 grid grid-rows-3">
+              <!-- Band 1: White -->
+              <div class="bg-[#F4F3EF] text-[#0E0E0E] px-7 sm:px-11 flex items-center justify-between gap-6">
+                <div class="max-w-3xl">
+                  <div class="flex items-center gap-3">
+                    <h3 class="display-cond text-2xl sm:text-3xl">ЛЮБОЗНАТЕЛЬНЫЙ НЕСПЕЦИАЛИСТ</h3>
+                    <span class="px-2 py-0.5 bg-[#2A7C6F] text-white text-[9px] uppercase tracking-[0.14em]">Фокус V1</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-[#3A3A38] mt-1">
+                    Интересуется необычными предметами, историями и эпохами. Ему важно знакомиться с коллекцией без специальных знаний.
+                  </p>
+                </div>
+                <div class="display-cond text-5xl sm:text-7xl leading-none shrink-0">1</div>
+              </div>
+
+              <!-- Band 2: Black -->
+              <div class="bg-[#0A0A0A] text-[#F4F3EF] px-7 sm:px-11 flex items-center justify-between gap-6">
+                <div class="max-w-3xl">
+                  <div class="flex items-center gap-3">
+                    <h3 class="display-cond text-2xl sm:text-3xl">ПРИЕЗЖИЙ ПОСЕТИТЕЛЬ</h3>
+                    <span class="px-2 py-0.5 bg-[#2A7C6F] text-white text-[9px] uppercase tracking-[0.14em]">Фокус V1</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-[#B8B6B0] mt-1">
+                    Хочет заранее увидеть коллекцию, узнать о выставках и спланировать посещение музея.
+                  </p>
+                </div>
+                <div class="display-cond text-5xl sm:text-7xl leading-none shrink-0">2</div>
+              </div>
+
+              <!-- Band 3: White -->
+              <div class="bg-[#F4F3EF] text-[#0E0E0E] px-7 sm:px-11 flex items-center justify-between gap-6">
+                <div class="max-w-3xl">
+                  <div class="flex items-center gap-3">
+                    <h3 class="display-cond text-2xl sm:text-3xl">ПРОФЕССИОНАЛЬНАЯ АУДИТОРИЯ</h3>
+                    <span class="px-2 py-0.5 border border-[#0E0E0E]/30 text-[#0E0E0E]/70 text-[9px] uppercase tracking-[0.14em]">Развитие V2</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-[#3A3A38] mt-1">
+                    Ищет подробную информацию, фотографии деталей и возможность точного поиска. Важна для дальнейшего развития архива.
+                  </p>
+                </div>
+                <div class="display-cond text-5xl sm:text-7xl leading-none shrink-0">3</div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      /* SLIDE 6: DESIGN PRINCIPLES */
+      {
+        num: '06',
+        shortTitle: 'Принципы дизайна',
+        voice: '«На основе исследования я сформулировала основные принципы, которыми руководствовалась при разработке. Мне хотелось найти баланс между визуальной выразительностью коллекции, удобством навигации и возможностью постепенно расширять архив».',
+        render: () => `
+          <div class="slide-frame slide-dark p-7 sm:p-11">
+            ${renderSlideHeader('ОСНОВНЫЕ ПРИНЦИПЫ ДИЗАЙНА', 'dark')}
+
+            <div class="grid grid-cols-12 gap-8 items-center my-auto">
+              <div class="col-span-12 sm:col-span-5">
+                <div class="text-xs uppercase tracking-[0.18em] text-[#2A7C6F] font-semibold mb-2">Основа решений</div>
+                <h2 class="display-cond text-3xl sm:text-5xl leading-[0.95]">
+                  ЧТО Я УЧИТЫВАЛА<br>
+                  ПРИ <span class="fabric-stroke">РАЗРАБОТКЕ</span><br>
+                  КОНЦЕПЦИЙ
+                </h2>
+              </div>
+
+              <div class="col-span-12 sm:col-span-7 space-y-3.5">
+                ${[
+                  ['1', 'Предмет и его фотография — в центре внимания.'],
+                  ['2', 'История и контекст важнее сухого описания.'],
+                  ['3', 'Несколько способов знакомства с коллекцией: темы, эпохи, типы одежды, поиск.'],
+                  ['4', 'Связь архива с выставками и событиями музея.'],
+                  ['5', 'Понятная структура и возможность дальнейшего развития.']
+                ].map(([num, text]) => `
+                  <div class="flex items-start gap-4 p-3.5 bg-[#121212]">
+                    <span class="display-cond text-2xl text-[#2A7C6F] leading-none pt-0.5">${num}</span>
+                    <span class="text-sm sm:text-base text-[#F4F3EF] leading-snug">${text}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="text-[10px] uppercase tracking-[0.2em] text-[#7B7B78]">
+              Единые принципы для всех трёх визуальных направлений
+            </div>
+          </div>
+        `
+      },
+
+      /* SLIDE 7: THREE CONCEPTS OVERVIEW (3 real layouts side by side) */
+      {
+        num: '07',
+        shortTitle: 'Три концепции',
+        voice: '«Я разработала три варианта визуального решения. У них общая задача и содержание, но разный характер подачи коллекции, типографика, композиция и настроение. Покажу каждый подробнее».',
+        render: () => `
+          <div class="slide-frame slide-dark p-7 sm:p-10">
+            ${renderSlideHeader('ТРИ ДИЗАЙН-КОНЦЕПЦИИ', 'dark')}
+
+            <div class="my-auto">
+              <div class="flex flex-wrap items-baseline justify-between gap-4 mb-4">
+                <h2 class="display-cond text-3xl sm:text-4xl leading-none">
+                  ТРИ ВАРИАНТА <span class="fabric-stroke">ВИЗУАЛЬНОГО РЕШЕНИЯ</span>
+                </h2>
+                <span class="text-xs text-[#7B7B78]">Общая структура и задачи — разный характер и подача</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                ${[
+                  { n: 1, code: '01', title: 'Компактная подача коллекции', desc: 'Сдержанный, функциональный, лаконичный' },
+                  { n: 2, code: '02', title: 'Выразительная редакционная подача', desc: 'Выразительный, современный, экспериментальный' },
+                  { n: 3, code: '03', title: 'Светлая структурированная подача', desc: 'Элегантный, спокойный, интеллектуальный' }
+                ].map(item => `
+                  <div onclick="goToSlide(${6 + item.n})" class="cursor-pointer group flex flex-col">
+                    <div class="h-52 sm:h-60 overflow-hidden transition group-hover:ring-1 group-hover:ring-[#2A7C6F]">
+                      ${renderConceptPreview(item.n, true)}
+                    </div>
+                    <div class="mt-2.5 flex items-baseline gap-2.5">
+                      <span class="display-cond text-xl text-[#2A7C6F]">${item.code}</span>
+                      <div>
+                        <div class="text-xs sm:text-sm font-semibold text-[#F4F3EF] group-hover:text-[#2A7C6F] transition">${item.title}</div>
+                        <div class="text-[11px] text-[#7B7B78]">${item.desc}</div>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="text-[10px] uppercase tracking-[0.2em] text-[#7B7B78]">
+              Нажмите на любой макет или перейдите далее для детального разбора
+            </div>
+          </div>
+        `
+      },
+
+      /* SLIDE 8: CONCEPT 01 (Full-height real mockup + concise points) */
+      {
+        num: '08',
+        shortTitle: 'Концепция 01',
+        voice: '«В первой концепции акцент сделан на компактной структуре. Посетитель сразу видит основные разделы музея, коллекцию и события. Это наиболее функциональное и сдержанное направление».',
+        render: () => `
+          <div class="slide-frame slide-dark p-6 sm:p-9">
+            ${renderSlideHeader('КОНЦЕПЦИЯ 01 · КОМПАКТНАЯ ПОДАЧА КОЛЛЕКЦИИ', 'dark')}
+
+            <div class="grid grid-cols-12 gap-6 items-stretch my-auto py-2 flex-1 min-h-0">
+              <div class="col-span-12 sm:col-span-8 h-full min-h-[260px]">
+                ${renderConceptPreview(1, false)}
+              </div>
+
+              <div class="col-span-12 sm:col-span-4 flex flex-col justify-between py-1">
+                <div>
+                  <div class="display-cond text-4xl sm:text-5xl text-[#2A7C6F] leading-none">01</div>
+                  <h2 class="display-cond text-2xl sm:text-3xl leading-tight mt-2">
+                    КОМПАКТНАЯ ПОДАЧА КОЛЛЕКЦИИ
+                  </h2>
+
+                  <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-[#DEDCD6]">
+                    <li>— Тёмная цветовая гамма.</li>
+                    <li>— Компактные карточки предметов.</li>
+                    <li>— Чёткое разделение основных разделов.</li>
+                    <li>— Коллекция, события и информация о музее на одной странице.</li>
+                  </ul>
+                </div>
+
+                <div class="pt-4 border-t border-white/10">
+                  <div class="text-[10px] uppercase tracking-[0.18em] text-[#7B7B78]">Характер</div>
+                  <div class="text-sm sm:text-base font-medium text-[#F4F3EF] mt-1">
+                    Сдержанный, функциональный, лаконичный.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      /* SLIDE 9: CONCEPT 02 (Full-height real mockup + concise points) */
+      {
+        num: '09',
+        shortTitle: 'Концепция 02',
+        voice: '«Во второй концепции я сделала акцент на визуальном впечатлении. Предметы становятся центральными элементами композиции, а сайт напоминает современное модное издание или выставочное пространство. Это направление позволяет наиболее ярко передать характер музея моды».',
+        render: () => `
+          <div class="slide-frame slide-dark p-6 sm:p-9">
+            ${renderSlideHeader('КОНЦЕПЦИЯ 02 · ВЫРАЗИТЕЛЬНАЯ РЕДАКЦИОННАЯ ПОДАЧА', 'dark')}
+
+            <div class="grid grid-cols-12 gap-6 items-stretch my-auto py-2 flex-1 min-h-0">
+              <div class="col-span-12 sm:col-span-8 h-full min-h-[260px]">
+                ${renderConceptPreview(2, false)}
+              </div>
+
+              <div class="col-span-12 sm:col-span-4 flex flex-col justify-between py-1">
+                <div>
+                  <div class="display-cond text-4xl sm:text-5xl text-[#2A7C6F] leading-none">02</div>
+                  <h2 class="display-cond text-2xl sm:text-3xl leading-tight mt-2">
+                    ВЫРАЗИТЕЛЬНАЯ РЕДАКЦИОННАЯ ПОДАЧА
+                  </h2>
+
+                  <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-[#DEDCD6]">
+                    <li>— Крупные фотографии предметов.</li>
+                    <li>— Контрастная типографика.</li>
+                    <li>— Геометрические композиции и цветовые акценты.</li>
+                    <li>— Визуальные подборки и акцент на образе.</li>
+                  </ul>
+                </div>
+
+                <div class="pt-4 border-t border-white/10">
+                  <div class="text-[10px] uppercase tracking-[0.18em] text-[#7B7B78]">Характер</div>
+                  <div class="text-sm sm:text-base font-medium text-[#F4F3EF] mt-1">
+                    Выразительный, современный, экспериментальный.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      /* SLIDE 10: CONCEPT 03 (Full-height real mockup + concise points) */
+      {
+        num: '10',
+        shortTitle: 'Концепция 03',
+        voice: '«Третья концепция строится на более светлой и спокойной эстетике. Здесь акцент на структуре и хронологии: знакомство с коллекцией можно выстроить через десятилетия. Визуально направление напоминает современный музейный каталог или издательский проект».',
+        render: () => `
+          <div class="slide-frame slide-dark p-6 sm:p-9">
+            ${renderSlideHeader('КОНЦЕПЦИЯ 03 · СВЕТЛАЯ СТРУКТУРИРОВАННАЯ ПОДАЧА', 'dark')}
+
+            <div class="grid grid-cols-12 gap-6 items-stretch my-auto py-2 flex-1 min-h-0">
+              <div class="col-span-12 sm:col-span-8 h-full min-h-[260px]">
+                ${renderConceptPreview(3, false)}
+              </div>
+
+              <div class="col-span-12 sm:col-span-4 flex flex-col justify-between py-1">
+                <div>
+                  <div class="display-cond text-4xl sm:text-5xl text-[#2A7C6F] leading-none">03</div>
+                  <h2 class="display-cond text-2xl sm:text-3xl leading-tight mt-2">
+                    СВЕТЛАЯ СТРУКТУРИРОВАННАЯ ПОДАЧА
+                  </h2>
+
+                  <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-[#DEDCD6]">
+                    <li>— Светлый фон и свободное пространство.</li>
+                    <li>— Крупная типографика.</li>
+                    <li>— Организация коллекции по десятилетиям.</li>
+                    <li>— Более спокойная и последовательная навигация.</li>
+                  </ul>
+                </div>
+
+                <div class="pt-4 border-t border-white/10">
+                  <div class="text-[10px] uppercase tracking-[0.18em] text-[#7B7B78]">Характер</div>
+                  <div class="text-sm sm:text-base font-medium text-[#F4F3EF] mt-1">
+                    Элегантный, спокойный, интеллектуальный.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      /* SLIDE 11: NEUTRAL COMPARISON TABLE (No forced recommendation so founder chooses freely) */
+      {
+        num: '11',
+        shortTitle: 'Сравнение',
+        voice: '«У каждого из трёх направлений свой сильный фокус: в первом — компактность и ясность структуры, во втором — яркий образ и подача экспонатов как центра композиции, в третьем — светлая галерейная подача и навигация по десятилетиям. При дальнейшей работе мы можем выбрать одно базовое направление или объединить лучшие приёмы из разных концепций».',
+        render: () => `
+          <div class="slide-frame slide-light p-7 sm:p-11">
+            ${renderSlideHeader('СРАВНЕНИЕ КОНЦЕПЦИЙ', 'light')}
+
+            <div class="my-auto">
+              <h2 class="display-cond text-3xl sm:text-5xl leading-[0.95] text-[#0E0E0E] mb-6">
+                ТРИ ПОДХОДА — ТРИ РАЗНЫХ АКЦЕНТА
+              </h2>
+
+              <div class="border-t border-black/20">
+                <div class="grid grid-cols-12 py-3 border-b border-black/15 text-[10px] sm:text-xs uppercase tracking-[0.16em] text-[#62625E] font-semibold">
+                  <div class="col-span-3">Концепция</div>
+                  <div class="col-span-4">Основной акцент</div>
+                  <div class="col-span-5">Что даёт музею</div>
+                </div>
+
+                <div class="grid grid-cols-12 py-4 border-b border-black/15 items-baseline">
+                  <div class="col-span-3 display-cond text-xl sm:text-2xl text-[#2A7C6F]">01</div>
+                  <div class="col-span-4 text-sm sm:text-base font-semibold">Функциональность и структура</div>
+                  <div class="col-span-5 text-xs sm:text-sm text-[#3A3A38]">Быстрый обзор разделов, событий и коллекции на одном экране</div>
+                </div>
+
+                <div class="grid grid-cols-12 py-4 border-b border-black/15 items-baseline">
+                  <div class="col-span-3 display-cond text-xl sm:text-2xl text-[#2A7C6F]">02</div>
+                  <div class="col-span-4 text-sm sm:text-base font-semibold">Визуальность и впечатление</div>
+                  <div class="col-span-5 text-xs sm:text-sm text-[#3A3A38]">Яркий образ модного музея, крупные силуэты и отсылка к лекалам</div>
+                </div>
+
+                <div class="grid grid-cols-12 py-4 border-b border-black/20 items-baseline">
+                  <div class="col-span-3 display-cond text-xl sm:text-2xl text-[#2A7C6F]">03</div>
+                  <div class="col-span-4 text-sm sm:text-base font-semibold">Хронология и последовательность</div>
+                  <div class="col-span-5 text-xs sm:text-sm text-[#3A3A38]">Спокойная каталожная подача, навигация по эпохам и десятилетиям</div>
+                </div>
+              </div>
+
+              <p class="mt-5 text-xs sm:text-sm text-[#3A3A38] max-w-3xl">
+                Концепции не исключают друг друга: за основу можно взять одно направление и дополнить его сильными решениями из двух других (например, структурной ясностью 01 или хронологией 03).
+              </p>
+            </div>
+
+            <div class="text-[10px] uppercase tracking-[0.2em] text-[#62625E]">
+              Выбор направления для дальнейшей проработки
+            </div>
+          </div>
+        `
+      },
+
+      /* SLIDE 12: NEXT STEP / CLOSING */
+      {
+        num: '12',
+        shortTitle: 'Следующий этап',
+        voice: '«На этом этапе мне хотелось бы обсудить получившиеся направления, услышать ваше мнение и определить, какое из них будем развивать. Также важно согласовать, с какой частью коллекции лучше начать и какие материалы уже доступны для наполнения архива. После этого можно будет перейти к дальнейшей проработке выбранной концепции».',
+        render: () => `
+          <div class="slide-frame slide-dark p-7 sm:p-11">
+            <div class="tailor-inset"></div>
+            ${renderSlideHeader('СЛЕДУЮЩИЙ ЭТАП', 'dark')}
+
+            <div class="grid grid-cols-12 gap-8 items-center my-auto relative z-10 px-2 sm:px-4">
+              <div class="col-span-12 sm:col-span-5">
+                <h2 class="display-cond text-4xl sm:text-5xl leading-[0.95]">
+                  ЧТО ПРЕДЛАГАЮ<br>
+                  <span class="fabric-stroke">ОБСУДИТЬ</span>
+                </h2>
+                <p class="mt-5 text-xs sm:text-sm uppercase tracking-[0.18em] text-[#2A7C6F] font-semibold">
+                  От исследования — к реализации
+                </p>
+              </div>
+
+              <div class="col-span-12 sm:col-span-7 space-y-3.5 text-sm sm:text-base text-[#EAE8E2]">
+                <div class="pb-2.5 border-b border-white/10">1. Выбор основного визуального направления (или сочетания элементов).</div>
+                <div class="pb-2.5 border-b border-white/10">2. Приоритетные разделы и сценарии первой версии архива.</div>
+                <div class="pb-2.5 border-b border-white/10">3. Предметы, которые войдут в первую подборку.</div>
+                <div class="pb-2.5 border-b border-white/10">4. Доступность фотографий и описаний коллекции.</div>
+                <div>5. Возможности и приоритеты дальнейшего наполнения.</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-[#7B7B78] relative z-10 px-2 sm:px-4">
+              <span>Музей моды и портновского искусства им. Н. П. Ламановой</span>
+              <span>Спасибо</span>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    function goToSlide(idx) {
+      deckState.current = Math.max(0, Math.min(SLIDES.length - 1, idx));
+      deckState.overview = false;
+      renderDeck();
+    }
+
+    function nextSlide() {
+      if (deckState.current < SLIDES.length - 1) {
+        deckState.current += 1;
+        renderDeck();
+      }
+    }
+
+    function prevSlide() {
+      if (deckState.current > 0) {
+        deckState.current -= 1;
+        renderDeck();
+      }
+    }
+
+    function toggleVoicePanel() {
+      deckState.showVoice = !deckState.showVoice;
+      const box = document.getElementById('voiceoverBox');
+      const btn = document.getElementById('btnVoice');
+      if (box) box.classList.toggle('hidden', !deckState.showVoice);
+      if (btn) btn.textContent = `Текст голоса: ${deckState.showVoice ? 'ВКЛ' : 'ВЫКЛ'}`;
+    }
+
+    function toggleOverview() {
+      deckState.overview = !deckState.overview;
+      const btn = document.getElementById('btnOverview');
+      if (btn) btn.textContent = deckState.overview ? 'Вернуться к слайду' : 'Все слайды (сетка)';
+      renderDeck();
+    }
+
+    function renderDeck() {
+      const viewport = document.getElementById('deckViewport');
+      const counter = document.getElementById('slideCounterLabel');
+      const voiceNum = document.getElementById('voiceSlideNum');
+      const voiceText = document.getElementById('voiceoverText');
+      const dots = document.getElementById('slideDots');
+      const currentSlide = SLIDES[deckState.current];
+
+      if (counter) {
+        counter.textContent = `Слайд ${currentSlide.num} / 12 — ${currentSlide.shortTitle}`;
+      }
+      if (voiceNum) voiceNum.textContent = currentSlide.num;
+      if (voiceText) voiceText.textContent = currentSlide.voice;
+
+      if (viewport) {
+        if (deckState.overview) {
+          viewport.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${SLIDES.map((s, idx) => `
+                <div onclick="goToSlide(${idx})" class="cursor-pointer group">
+                  <div class="border ${idx === deckState.current ? 'border-[#2A7C6F]' : 'border-white/15'} group-hover:border-[#2A7C6F] transition">
+                    ${s.render()}
+                  </div>
+                  <div class="mt-2 flex items-center justify-between text-xs text-white/70">
+                    <span>${s.num} · ${s.shortTitle}</span>
+                    <span class="text-[#2A7C6F]">Открыть →</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          viewport.innerHTML = `<div class="shadow-2xl border border-white/10">${currentSlide.render()}</div>`;
+        }
+      }
+
+      if (dots) {
+        dots.innerHTML = SLIDES.map((s, idx) => `
+          <button
+            onclick="goToSlide(${idx})"
+            class="cursor-pointer text-left px-2 py-2 text-[10px] transition border-t-2 ${idx === deckState.current ? 'border-[#2A7C6F] text-white bg-white/5' : 'border-white/15 text-white/45 hover:text-white/80'}"
+            title="${s.num} — ${s.shortTitle}"
+          >
+            <div class="font-semibold">${s.num}</div>
+            <div class="truncate">${s.shortTitle}</div>
+          </button>
+        `).join('');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') nextSlide();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDeck();
+    });
+  </script>
+</body>
+</html>
